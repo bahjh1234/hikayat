@@ -295,7 +295,7 @@ const certSave=async()=>{if(!certBlob)return;const f=new File([certBlob],"certif
 try{const a=document.createElement("a");a.href=URL.createObjectURL(certBlob);a.download="certificate.png";document.body.append(a);a.click();a.remove()}catch(e){}};
 const V={
 cert(){setTimeout(certDraw,0);return `<div class="pad"><div class="in"><div class="cv"><img id="ci" alt="شهادة إنجاز باسم ${esc(save.name)}"><p>اضغط مطولًا على الصورة لحفظها، أو استخدم الزر.</p><div class="row"><button class="go push" data-cs>حفظ أو مشاركة</button><button class="alt push" data-home>الخريطة</button></div></div></div></div>`},
-gate(){return `<div class="hero">${heroArt}<div class="t pad"><h1>قافلة النجوم</h1></div></div><div class="map pad"><div class="gate"><h2><label for="nm">ما اسمك؟</label></h2><input id="nm" maxlength="14" autocomplete="off" value="${esc(save.name)}"><button class="go push" data-in>ابدأ</button></div></div>`},
+gate(){return `<div class="hero">${heroArt}<div class="t pad"><h1>قافلة النجوم</h1></div></div><div class="map pad"><div class="gate"><h2><label for="nm">ما اسمك؟</label></h2><input id="nm" maxlength="26" autocomplete="off" value="${esc(save.name)}"><button class="go push" data-in>ابدأ</button></div></div>`},
 home(){const nx=[0,1,2,3,4].find(k=>!save.st[k]);
 return `<div class="hero">${heroArt}<div class="t pad"><h1>قافلة النجوم</h1><p>قائد القافلة: <b class="who">${esc(save.name)}</b><button data-nm>تغيير</button></p></div></div>
 <div class="map pad"><div class="in" style="padding-top:10px">${LINK}${wallet()}<div>${ST.map((s,k)=>`<button class="stop push ${k===nx?"next":""}" style="background:${s.c}" data-go="${k}">${icon(k)}<div><b>${s.n}</b><span>${s.d}</span>${starz(save.st[k]||0)}</div></button>`).join("")}</div>

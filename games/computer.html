@@ -303,7 +303,7 @@ const certSave=async()=>{if(!certBlob)return;const f=new File([certBlob],"certif
 try{const a=document.createElement("a");a.href=URL.createObjectURL(certBlob);a.download="certificate.png";document.body.append(a);a.click();a.remove()}catch(e){}};
 const V={
 cert(){setTimeout(certDraw,0);return `<div class="pad"><div class="in"><div class="cv"><img id="ci" alt="شهادة إنجاز باسم ${esc(save.name)}"><p>Press and hold the picture to save it, or use the button.</p><div class="row"><button class="go push" data-cs>Save or share</button><button class="alt push" data-home>Map</button></div></div></div></div>`},
-gate(){return `<div class="hero">${hero}<div class="t pad"><h1>Pixel Office</h1></div></div><div class="map pad"><div class="gate"><h2><label for="nm">What is your name?</label></h2><input id="nm" maxlength="14" autocomplete="off" value="${esc(save.name)}"><button class="go push" data-in>Start</button></div></div>`},
+gate(){return `<div class="hero">${hero}<div class="t pad"><h1>Pixel Office</h1></div></div><div class="map pad"><div class="gate"><h2><label for="nm">What is your name?</label></h2><input id="nm" maxlength="26" autocomplete="off" value="${esc(save.name)}"><button class="go push" data-in>Start</button></div></div>`},
 home(){const n=nxt();return `<div class="hero">${hero}<div class="t pad"><h1>Pixel Office</h1><p>Computer star: <b class="who">${esc(save.name)}</b><button data-nm>Change</button></p></div></div>
 <div class="map pad"><div class="in">${LINK}${wallet()}<div class="grid">${L.map((s,k)=>`<button class="stop push ${k===n?"nx":""}" style="background:${s.c}" data-go="${k}">${icon(k)}<div><b>${s.n}</b><span>${s.d}</span>${starz(save.st[k]||0)}</div></button>`).join("")}</div>
 ${shelf()}
