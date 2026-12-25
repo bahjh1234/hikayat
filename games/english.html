@@ -94,6 +94,11 @@ mark{background:var(--lem);color:inherit;border-radius:6px;padding:0 5px;font-we
 .clapL{animation:cl .24s 6 alternate;transform-origin:34px 104px}.clapR{animation:cr .24s 6 alternate;transform-origin:126px 104px}
 @keyframes cl{to{transform:rotate(38deg)}}@keyframes cr{to{transform:rotate(-38deg)}}
 .tear{animation:tear 1.2s 3 ease-in}@keyframes tear{from{transform:translateY(-8px);opacity:0}40%{opacity:1}to{transform:translateY(16px)}}
+.tm{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.tm svg{width:22px;height:22px}
+.who{font-size:22px}.hero .t button{font-size:16px;min-height:44px;padding:4px 14px;margin-inline-start:8px}
+.gate{background:#fff;border-radius:28px;padding:24px 20px 28px;text-align:center;max-width:460px;margin:0 auto}.gate h2{font-size:30px;line-height:1.3}
+.gate input{display:block;width:100%;font:700 26px Tahoma,Verdana,sans-serif;text-align:center;border:4px solid var(--ink);border-radius:18px;padding:12px;margin:14px 0;color:var(--ink);background:#fff}.gate .go{width:100%;min-height:60px}
+.all{display:inline-block;color:inherit;font-weight:700;padding:10px 0;margin-bottom:8px}
 .pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:none}}
 .bit{position:fixed;top:-40px;width:26px;height:19px;border-radius:60% 40%;border:2px solid var(--ink);animation:fall 1.5s ease-in forwards;pointer-events:none;z-index:9}
@@ -170,8 +175,12 @@ const BOOK=[["Hudson and Chinny Find Captain Sunburst",["What did Hudson go to t
 const app=document.getElementById("app"),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const fact=q=>q.k=="order"?q.o.map((x,i)=>i+1+". "+x).join(" "):q.k=="tap"?`${q.t} <mark>adjectives: ${q.a.join(", ")}</mark> <mark>adverbs: ${q.b.join(", ")}</mark>`:q.k=="sort"?Object.entries(q.c).map(([c,w])=>`<mark>${c}</mark> ${w.join(", ")}`).join(" · "):q.im?`<mark>${q.k?q.o[0]:q.y}</mark>`:q.k=="split"?`${q.t} = <mark>${q.o[0]}</mark>`:q.k=="type"?q.t.replace("?",`<mark>${q.o[0]}</mark>`):q.t.includes("____")?q.t.replace("____",`<mark>${q.o[0]}</mark>`):`${q.t} <mark>${q.o[0]}</mark>`;
-let save={name:"",st:{},mute:false,pts:0,wear:[]};try{save={...save,...JSON.parse(localStorage.getItem("lemonlab")||"{}")}}catch(e){}
-const keep=()=>{try{localStorage.setItem("lemonlab",JSON.stringify(save))}catch(e){}};
+const BASE="lemonlab",LINK=`<a class="all" href="index.html">All games</a>`,blank=()=>({name:"",st:{},mute:false,pts:0,wear:[],sec:0});let save=blank();
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const keep=()=>{if(save.name)wr(BASE+":"+save.name,save)};
+const load=n=>{const o=rd(BASE),m=rd(BASE+":"+n),old=!m&&o&&(!o.name||o.name==n);save={...blank(),...(m||(old?o:{})),name:n};if(old){keep();try{localStorage.removeItem(BASE)}catch(e){}}};
+{const n=rd("player")||(rd(BASE)||{}).name;if(n)load(n)}
+const clock=n=>(n/60|0)+":"+String(n%60).padStart(2,"0");
 let S={v:"home"};
 const starz=n=>`<div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>i<n?"★":"<i>★</i>").join("")}</div>`;
 
@@ -259,38 +268,43 @@ const prog=ex=>{const n=ex?S.i:S.n,p=x=>x/S.N*100+"%";return `<div class="pl"><s
 const wallet=()=>{const z=PZ.find(z=>z.at>save.pts),b=z?[...PZ].reverse().find(y=>y.at<=save.pts)?.at||0:0;return `<div class="wallet">${pal("")}<div><div class="big">${save.pts} points</div>${z?`<p>${z.at-save.pts} more to win: ${z.n}</p><div class="nb"><i style="--to:${(save.pts-b)/(z.at-b)*100}%"></i></div>`:"<p>You won every prize!</p>"}</div></div>`};
 const shelf=()=>`<div class="shelf"><h2>My prizes</h2><p>Tap a prize to dress up your lemon.</p>${pal("")}<div class="pz">${PZ.map((z,i)=>{const o=z.at<=save.pts;return `<button ${o?"":"disabled"} aria-pressed="${save.wear.includes(i)}" data-wr="${i}">${pzi(i)}${z.n}<small>${o?save.wear.includes(i)?"Wearing":"Tap to wear":z.at+" points"}</small></button>`}).join("")}</div></div>`;
 const fix=q=>{const k=q.k||"mc";return k=="order"||k=="tap"||k=="sort"?`<div class="fix">Look at the correct answer.</div>`:`<div class="fix">${k=="mc"?`<del>${q.o[S.pick]}</del>`:k=="type"?`<del>${esc(S.x)}</del>`:""}<mark>${q.o[0]}</mark></div>`};
+const CLK=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="9" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M12 8v5l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const enter=()=>{const e=document.getElementById("nm"),n=e.value.trim();if(!n){e.focus();e.placeholder="Type your name first";return}wr("player",n);load(n);keep();S={v:"home"};draw();scrollTo(0,0)};
+setInterval(()=>{if(S.v=="play"&&!document.hidden){S.sec=(S.sec||0)+1;save.sec++;const e=document.getElementById("tm");if(e)e.textContent=clock(S.sec);if(S.sec%5==0)keep()}},1000);
 const V={
-home(){const n=nxt();return `<div class="hero">${hero}<div class="t pad"><h1>The Lemon Lab</h1><p><label for="nm">Scientist:</label> <input id="nm" placeholder="Your name" maxlength="14" value="${esc(save.name)}"></p></div></div>
-<div class="map pad"><div class="in">${wallet()}<div class="grid">${L.map((s,k)=>`<button class="stop push ${k===n?"nx":""}" style="background:${s.c}" data-go="${k}">${icon(k)}<div><b>${s.n}</b><span>${s.d}</span>${starz(save.st[k]||0)}</div></button>`).join("")}</div>
+gate(){return `<div class="hero">${hero}<div class="t pad"><h1>The Lemon Lab</h1></div></div><div class="map pad"><div class="gate"><h2><label for="nm">What is your name?</label></h2><input id="nm" maxlength="14" autocomplete="off" value="${esc(save.name)}"><button class="go push" data-in>Start</button></div></div>`},
+home(){const n=nxt();return `<div class="hero">${hero}<div class="t pad"><h1>The Lemon Lab</h1><p>Scientist: <b class="who">${esc(save.name)}</b><button data-nm>Change</button></p></div></div>
+<div class="map pad"><div class="in">${LINK}${wallet()}<div class="grid">${L.map((s,k)=>`<button class="stop push ${k===n?"nx":""}" style="background:${s.c}" data-go="${k}">${icon(k)}<div><b>${s.n}</b><span>${s.d}</span>${starz(save.st[k]||0)}</div></button>`).join("")}</div>
 ${shelf()}
-<p style="margin-top:20px"><a href="index.html" style="color:#ffd91a;font-weight:700">All games</a></p><details><summary>Storybook questions</summary><p>Open your reading book and answer these out loud.</p>${BOOK.map(b=>`<h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</details>
+<details><summary>Storybook questions</summary><p>Open your reading book and answer these out loud.</p>${BOOK.map(b=>`<h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</details>
 <details><summary>Answer sheet</summary>${L.slice(0,7).map((s,k)=>`<h3>${s.n}</h3><ul>${Q.filter(q=>q.l==k&&q.k!="read").map(q=>`<li>${fact(q)}</li>`).join("")}</ul>`).join("")}</details></div></div>`},
 play(){const q=cur(),d=S.a!==null,ex=S.k==7,k=q.k||"mc";
 let t=q.t.replace("____",d&&k=="mc"?`<mark>${q.o[0]}</mark>`:"____");if(q.im&&k=="mc"&&d)t=`<mark>${q.y}</mark>`;if(k=="tap"||k=="split")t="";
 return `<div class="pad"><div class="in"><div class="bar"><button data-home>Exit</button><h2>${L[S.k].n}</h2><button data-mute aria-pressed="${save.mute}">${save.mute?"Sound off":"Sound on"}</button></div>
 <div class="scene">${scene(S.k,ex?S.i:S.n,S.N,S.a)}</div>
-<div class="card">${prog(ex)}<div class="meta">${ex?"<span>Points at the end</span>":`<span class="coin">${save.pts} points</span>`}<button id="say" ${voice?"":"hidden"}>Read to me</button></div>
+<div class="card">${prog(ex)}<div class="meta">${ex?"<span>Points at the end</span>":`<span class="coin">${save.pts} points</span>`}<span class="tm">${CLK}<span id="tm">${clock(S.sec||0)}</span></span><button id="say" ${voice?"":"hidden"}>Read to me</button></div>
 <p class="h">${q.h}</p>${q.im?`<img class="pic" alt="Picture clue" src="${IMG[q.im]}">`:""}${t?`<p class="q">${t}</p>`:""}${inner[k]?inner[k](q,d):""}${q.l==0?pas(FAIR,k=="read"):""}${q.fish?pas(FISH,1):""}</div>
 ${body[k](q,d)}
 ${d?`<div class="fb" role="status" style="${body[k](q,d)?"":"margin-top:16px"}">${pal(S.a?"clap":"sad")}<div><div class="big" style="color:${S.a?"var(--ok)":"var(--red)"}">${S.a?S.p:"Oh no! Let’s fix it."}</div>${S.a?`<span class="coin">+${S.earn} points</span>${S.combo?" <b>3 in a row!</b>":""}<br>`:fix(q)}${q.y}${S.a?"":" You will see this one again."}${won(S.nw)}</div><button id="next" class="go push">Next</button></div>`:""}</div></div>`},
 end(){const ex=S.k==7,n=nxt();return `<div class="pad"><div class="in"><div class="scene" style="margin-top:18px">${scene(S.k,ex?S.N:S.n,S.N)}</div><div class="res">${starz(S.r)}
-<h2>${["","Good start","Well done","Amazing"][S.r]}${save.name?", "+esc(save.name):""}!</h2><p>${ex?`Your score: ${S.n} out of ${S.N}`:`${S.N-S.miss.length} of ${S.N} right on the first try`}</p><p style="margin-top:8px"><span class="coin">+${S.got} points</span> with a ${S.bonus} star bonus</p>${won(S.all)}
+<h2>${["","Good start","Well done","Amazing"][S.r]}${save.name?", "+esc(save.name):""}!</h2><p>${ex?`Your score: ${S.n} out of ${S.N}`:`${S.N-S.miss.length} of ${S.N} right on the first try`}</p><p style="margin-top:8px"><span class="coin">+${S.got} points</span> with a ${S.bonus} star bonus</p><p style="margin-top:8px"><span class="tm">${CLK}Time: ${clock(S.sec||0)}</span></p>${won(S.all)}
 ${S.miss.length?`<h3 style="margin-top:14px">Look at these again</h3><ul>${S.miss.map(i=>`<li>${fact(Q[i])}</li>`).join("")}</ul>`:""}
 <div class="row">${n!==undefined?`<button class="go push" data-go="${n}">Go to ${L[n].n}</button>`:""}<button class="alt push" data-go="${S.k}">Play again</button><button class="alt push" data-home>Lab map</button></div></div></div></div>`}};
 const draw=()=>{app.innerHTML=V[S.v]()};
 const check=()=>{const q=cur();if(q.k=="type"){if(!S.x.trim())return;answer(S.x.trim().toLowerCase()==q.o[0])}
 else answer(words(q.t).every((w,i)=>w=="My"||(S.x[i]||0)==(q.a.includes(bare(w))?1:q.b.includes(bare(w))?2:0)))};
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,q=S.v=="play"?cur():0;
-if(d.go)start(+d.go);else if(d.wr){wear(+d.wr);draw();app.querySelector(`[data-wr="${d.wr}"]`).focus({preventScroll:true})}else if("home"in d)home();else if("mute"in d){save.mute=!save.mute;keep();draw()}
+if("in"in d)enter();else if("nm"in d){S={v:"gate"};draw();scrollTo(0,0)}else if(d.go)start(+d.go);else if(d.wr){wear(+d.wr);draw();app.querySelector(`[data-wr="${d.wr}"]`).focus({preventScroll:true})}else if("home"in d)home();else if("mute"in d){save.mute=!save.mute;keep();draw()}
 else if(b.id=="next")next();else if(d.mc){S.pick=+d.mc;answer(S.pick==0)}else if("ok"in d)answer(true);else if("chk"in d)check();
 else if(d.sp)answer(+d.sp==q.n);
 else if(d.tp){S.x[d.tp]=((S.x[d.tp]||0)+1)%3;draw();app.querySelector(`[data-tp="${d.tp}"]`).focus()}
 else if(d.or){const i=+d.or,p=S.x.indexOf(i);p<0?S.x.push(i):S.x.splice(p);if(S.x.length==q.o.length)answer(S.x.every((v,j)=>v==j));else draw()}
 else if(d.so){const w=S.x.w[0];if(q.c[d.so].includes(w)){(S.x.d[d.so]=S.x.d[d.so]||[]).push(w);S.x.w.shift();if(S.x.w.length){tone(660,0,.15);draw()}else answer(S.x.bad<2)}else{S.x.bad++;buzz();b.style.background="#ffd3cb"}}
 else if(b.id=="say"){hush();const k=q.k||"mc",tx=k=="read"?FAIR.join(". "):k=="sort"?S.x.w[0]:q.im&&k=="mc"?q.y:q.h+". "+q.t.replace("____","blank").replace(/<[^>]+>/g,"").replace("→ ?","")+". "+(k=="mc"||k=="order"?S.ord.map(i=>q.o[i]).join(". "):""),u=new SpeechSynthesisUtterance(tx);u.voice=voice;u.lang=voice.lang;u.rate=.82;sp.speak(u)}});
-app.addEventListener("input",e=>{if(e.target.id=="nm"){save.name=e.target.value.trim();keep()}if(e.target.id=="ty")S.x=e.target.value});
+app.addEventListener("keydown",e=>{if(e.target.id=="nm"&&e.key=="Enter")enter()});
+app.addEventListener("input",e=>{if(e.target.id=="ty")S.x=e.target.value});
 app.addEventListener("keydown",e=>{if(e.target.id=="ty"&&e.key=="Enter"){e.preventDefault();check()}});
-const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.v&&V[d.v])S=d;draw()};
+const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.v&&V[d.v])S=d;if(!save.name)S={v:"gate"};const h=/^#s(\d)$/.exec(location.hash);if(h&&save.name&&+h[1]<L.length){try{history.replaceState(null,"",location.pathname)}catch(e){}start(+h[1])}else draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
 </script>
