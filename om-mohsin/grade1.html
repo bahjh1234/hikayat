@@ -90,7 +90,7 @@ mark{background:#ffe58a;color:inherit;border-radius:7px;padding:0 6px;font-weigh
 <div id="app" dir="rtl" lang="ar"></div><div id="modal" dir="rtl" lang="ar" hidden></div>
 <script>
 {
-const LINK='<a class="all" href="index.html">الصف الثالث</a>';
+const LINK='<span class="all">الصف الأول، الفصل الأول</span>';
 const K="#14213d";
 const c_=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,p_=(d,f="none")=>`<path d="${d}" fill="${f}"/>`,r_=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,e_=(x,y,a,b,f,t="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`,n_=(d,f)=>`<path d="${d}" fill="${f}" stroke="none"/>`,l_=(d,s,w=3)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}"/>`;
 const starD=(x,y,r)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.46:r;d+=(i?"L":"M")+(x+Math.cos(a)*q).toFixed(1)+" "+(y+Math.sin(a)*q).toFixed(1)}return d+"Z"};
