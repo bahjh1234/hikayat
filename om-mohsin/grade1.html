@@ -579,7 +579,7 @@ const SXD={yay:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2L
 const SX=k=>{if(save.mute)return;try{const a=SXA[k]=SXA[k]||new Audio(SXD[k]);Object.values(SXA).forEach(x=>{if(x!=a)x.pause()});a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}};
 const VX=()=>{try{return JSON.parse(localStorage.getItem("omvoice")||"{}")||{}}catch(e){return {}}};
 const VP=l=>{const u=VX()[l];return u?window.speechSynthesis.getVoices().find(v=>v.voiceURI==u):null};
-const VR=l=>({ar:.95,en:.9,fr:.88}[l]||.92)*(VX().slow?.78:1);
+const VR=l=>({ar:1,en:.95,fr:.95}[l]||.95)*(VX().slow?.85:1);
 const VLS=["ar", "en", "fr"],VSM={ar:"مَرْحَبًا يَا بَطَل، هَيَّا نَتَعَلَّم مَعًا.",en:"Hello! Let us learn together.",fr:"Bonjour ! On apprend ensemble."},VNM={ar:"العربي",en:"الإنجليزي",fr:"الفرنسي"};
 const VO=()=>{let d=document.getElementById("vox");if(!d){d=document.createElement("div");d.id="vox";d.dir="rtl";d.lang="ar";d.style.cssText="position:fixed;inset:0;z-index:60;background:rgba(10,20,45,.75);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 30px;font:600 17px/1.7 'Baloo Bhaijaan 2','Noto Sans Arabic',Tahoma,sans-serif";document.body.append(d)}
 const vs=window.speechSynthesis?speechSynthesis.getVoices():[],x=VX(),bt="font:700 17px/1.5 'Baloo Bhaijaan 2',Tahoma,sans-serif;border:3px solid #14213d;border-radius:16px;padding:8px 14px;min-height:50px;color:#14213d;cursor:pointer;",E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
