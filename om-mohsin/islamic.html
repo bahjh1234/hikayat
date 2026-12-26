@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d4657">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Om Mohsin">
 <title>قافلة النجوم</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Noto+Sans+Arabic:wght@500;700&display=swap">
 <style>
@@ -321,7 +324,7 @@ if("in"in d)enter();else if("cert"in d){S={v:"cert"};draw();scrollTo(0,0)}else i
 else if("say"in d){hush();const q=Q[S.q[S.i]];talk(ask(q).replace("...","")+(q.o?" . "+(S.f?[q.o[1],q.o[0]]:q.o).join(" ، أم ، "):""))}});
 app.addEventListener("keydown",e=>{if(e.target.id=="nm"&&e.key=="Enter")enter()});
 app.addEventListener("input",e=>{});
-const hot=window.claude&&window.claude.hot;
+const hot=0;
 const boot=d=>{if(d&&d.v&&V[d.v])S=d;if(!save.name)S={v:location.hash=="#key"?"home":"gate"};const h=/^#s(\d)$/.exec(location.hash);if(h&&save.name&&+h[1]<ST.length){try{history.replaceState(null,"",location.pathname)}catch(e){}start(+h[1])}else{if(location.hash=="#cert"&&save.name&&certOK())S={v:"cert"};draw();if(location.hash=="#key"){const e=document.getElementById("key");if(e){e.open=true;e.scrollIntoView()}}}};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#d8452c">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Om Mohsin">
 <title>Weather Station</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Fredoka:wght@600;700&family=Andika:wght@400;700&display=swap">
 <style>
@@ -391,7 +394,7 @@ else if(b.id=="say"||"say"in d){hush();const k=q.k||"mc",tx=q.say?q.say:k=="fill
 app.addEventListener("keydown",e=>{if(e.target.id=="nm"&&e.key=="Enter")enter()});
 app.addEventListener("input",e=>{if(e.target.id=="ty")S.x=e.target.value});
 app.addEventListener("keydown",e=>{if(e.target.id=="ty"&&e.key=="Enter"){e.preventDefault();check()}});
-const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.v&&V[d.v])S=d;if(!save.name)S={v:location.hash=="#key"?"home":"gate"};const h=/^#s(\d)$/.exec(location.hash);if(h&&save.name&&+h[1]<L.length){try{history.replaceState(null,"",location.pathname)}catch(e){}start(+h[1])}else{if(location.hash=="#cert"&&save.name&&certOK())S={v:"cert"};draw();if(location.hash=="#key"){const e=document.getElementById("key");if(e){e.open=true;e.scrollIntoView()}}}};
+const hot=0,boot=d=>{if(d&&d.v&&V[d.v])S=d;if(!save.name)S={v:location.hash=="#key"?"home":"gate"};const h=/^#s(\d)$/.exec(location.hash);if(h&&save.name&&+h[1]<L.length){try{history.replaceState(null,"",location.pathname)}catch(e){}start(+h[1])}else{if(location.hash=="#cert"&&save.name&&certOK())S={v:"cert"};draw();if(location.hash=="#key"){const e=document.getElementById("key");if(e){e.open=true;e.scrollIntoView()}}}};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
 </script>
