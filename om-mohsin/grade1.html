@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الجزر السبع | الصف الأول الابتدائي</title><meta name="description" content="رحلة مراجعة لأبطال الصف الأول الابتدائي: سبع مواد، وصقر صغير يكبر مع كل إنجاز."><meta name="robots" content="noindex"><meta name="theme-color" content="#1c8fce"><meta name="apple-mobile-web-app-title" content="Om Mohsin"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Andika:wght@400;700&display=swap"></head><body><style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الجزر السبع | الصف الأول الابتدائي</title><meta name="description" content="رحلة مراجعة لأبطال الصف الأول الابتدائي: سبع مواد، وصقر صغير يكبر مع كل إنجاز."><meta name="robots" content="noindex"><meta name="theme-color" content="#1c8fce"><meta name="apple-mobile-web-app-title" content="أم محسن آل تميم"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Andika:wght@400;700&display=swap"></head><body><style>
 :root{color-scheme:light;--ink:#14213d;--sea:#1c8fce;--c:#0b6fa8;--c2:#dff3fb}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--sea)}
@@ -95,7 +95,7 @@ mark{background:#ffe58a;color:inherit;border-radius:7px;padding:0 6px;font-weigh
 <div id="app" dir="rtl" lang="ar"></div><div id="modal" dir="rtl" lang="ar" hidden></div>
 <script>
 {
-const LINK='<span class="all">الصف الأول الابتدائي، الفصل الأول</span>',VER=12291311;
+const LINK='<span class="all">الصف الأول الابتدائي، الفصل الأول</span>',VER=12291530;
 const K="#14213d";
 const c_=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,p_=(d,f="none")=>`<path d="${d}" fill="${f}"/>`,r_=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,e_=(x,y,a,b,f,t="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`,n_=(d,f)=>`<path d="${d}" fill="${f}" stroke="none"/>`,l_=(d,s,w=3)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}"/>`;
 const starD=(x,y,r)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.46:r;d+=(i?"L":"M")+(x+Math.cos(a)*q).toFixed(1)+" "+(y+Math.sin(a)*q).toFixed(1)}return d+"Z"};
@@ -741,14 +741,14 @@ rr(40,40,W-80,H-80,44);x.fillStyle="#fffdf6";x.fill();rr(64,64,W-128,H-128,30);x
 const M=W/2,g="#5a657a";t_(s?"شهادة إنجاز":"شهادة بطل الجزر السبع",M,205,s?116:96,C);t_("Certificate of Achievement",M,262,38,g,600,"center","ltr");t_("تُمنح هذه الشهادة إلى",M,350,44,K,600);t_(save.name,M,490,128,C,800,"center","rtl",1000);x.fillStyle="#e9b93a";rr(M-330,528,660,7,3);x.fill();
 t_(s?"تقديرًا لإتمام جميع محطات مادة":"تقديرًا لإتمام",M,604,44,K,600);t_(s?(s.na||s.n):"المواد السبع كلها",M,698,82,K);t_("الصف الأول الابتدائي، الفصل الدراسي الأول",M,756,38,g,600);
 [[ar(s?subStars(id):total())+" من "+ar((s?s.st.length:ORDER.reduce((a,i)=>a+D[i].st.length,0))*3),"النجوم"],[ar(save.pts),"النقاط"],[clock(save.sec),"وقت التعلّم"]].forEach((a,i)=>{const X=M+250-i*250;rr(X-113,790,226,116,24);x.fillStyle="#fff1c2";x.fill();t_(a[0],X,848,46,K,800,"center","rtl",200);t_(a[1],X,890,30,g,600)});
-t_("دعواتي الصادقة لكم بالتوفيق",M,972,34,g,600);t_("أم محسن",M,1030,52,"#b3134f");if(!save.cd){save.cd=new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric"});keep()}t_(save.cd,W-130,1022,32,K,600,"right");
+t_("دعواتي الصادقة لكم بالتوفيق",M,972,34,g,600);t_("أم محسن آل تميم",M,1030,52,"#b3134f");if(!save.cd){save.cd=new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric"});keep()}t_(save.cd,W-130,1022,32,K,600,"right");
 const im=(v,X,Y,w,h)=>new Promise(r=>{const i=new Image();i.onload=()=>{x.drawImage(i,X,Y,w,h);r()};i.onerror=r;const t=document.createElement("div");t.innerHTML=v;const e=t.firstElementChild;e.setAttribute("width",w*2);e.setAttribute("height",h*2);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(e))});
 await im(pet(""),104,690,330,354);await im(pic(s?TH[id][0]:"star"),W-400,700,240,240);
 const o=document.getElementById("ci");if(o)o.src=c.toDataURL("image/png");c.toBlob(b=>{certBlob=b},"image/png")};
 const certSave=async()=>{if(!certBlob)return;const f=new File([certBlob],"certificate.png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=="AbortError")return}try{const a=document.createElement("a");a.href=URL.createObjectURL(certBlob);a.download="certificate.png";document.body.append(a);a.click();a.remove()}catch(e){}};
 
 /* ===== الشاشات ===== */
-const CLOSE=`<div class="end">دعواتي الصادقة لأطفالكم<b>أم محسن</b><small>مصدر المعلومات: الكتب الدراسية الخاصة بالمدرسة، وجهود المعلمات<br>تنظيم وتصميم وإعداد المنصة: أم محسن<br>الإصدار ${VER}</small></div>`;
+const CLOSE=`<div class="end">دعواتي الصادقة لأطفالكم<b>أم محسن آل تميم</b><small>مصدر المعلومات: الكتب الدراسية الخاصة بالمدرسة، وجهود المعلمات<br>تنظيم وتصميم وإعداد المنصة: أم محسن آل تميم<br>الإصدار ${VER}</small></div>`;
 const kp=t=>t?`<div class="kp">${ico("key")}<div><b>${D[S.id]?U("النقطة الجوهرية","Key point","À retenir"):"النقطة الجوهرية"}</b>${t}</div></div>`:"";
 const bar=(a,b)=>`<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${a}"><i style="width:${a/b*100}%"></i></div>`;
 const nxS=id=>D[id].st.findIndex((_,i)=>!stOf(id,i));

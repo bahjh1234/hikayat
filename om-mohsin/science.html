@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#d8452c">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-title" content="Om Mohsin">
+<meta name="apple-mobile-web-app-title" content="أم محسن آل تميم">
 <title>Weather Station</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Fredoka:wght@600;700&family=Andika:wght@400;700&display=swap">
 <style>
@@ -350,7 +350,7 @@ split:(q,d)=>`<div class="chips let">${[...q.t].map((c,i)=>`<button class="w ${d
 tap:(q,d)=>`<div class="chips">${words(q.t).map((w,i)=>{const r=q.a.includes(bare(w))?1:q.b.includes(bare(w))?2:0,s=d?r:S.x[i]||0;return `<button class="w ${s?"a"+s:""} ${d&&(S.x[i]||0)!=r&&w!="My"?"miss":""}" ${d?"disabled":""} data-tp="${i}" aria-label="${w}${["",", adjective",", adverb"][s]}">${w}</button>`}).join("")}</div>`,
 sort:(q,d)=>`${d?"":`<p class="q"><mark>${S.x.w[0]}</mark></p>`}<div class="cols">${Object.keys(q.c).map(c=>`<button ${d?"disabled":""} data-so="${c}">${c}${(S.x.d[c]||[]).map(w=>`<span>${w}</span>`).join("")}</button>`).join("")}</div>`};
 const hintUI=(q,k,d,ex)=>{if(d)return "";const li=SPK?`<button class="lis" data-say>${SPI} ${SPK}</button>`:"";if(ex||k=="read")return li?`<div class="help">${li}</div>`:"";return `<div class="help">${li}${S.hint?"":`<button class="hint" data-hint><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17C8 14 5 13 5 9a7 7 0 0 1 14 0c0 4-3 5-3 8Z" fill="#ffd23f" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Hint</button>`}${TT(q)[0]||""}</div>${S.hint?`<div class="hb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17C8 14 5 13 5 9a7 7 0 0 1 14 0c0 4-3 5-3 8Z" fill="#ffd23f" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>${typeof q.n=="string"?q.n:HN(q)}</span></div>`:""}${TT(q)[1]||""}`};
-const CLOSE=`<p style="text-align:center;margin-top:16px"><button class="lis" data-vox>صوت القارئ</button></p><p class="end" lang="ar" dir="rtl">دعواتي الصادقة لأطفالكم<b>أم محسن</b><small>مصدر المعلومات: الكتب الدراسية الخاصة بالمدرسة، وجهود المعلمات<br>تنظيم وتصميم وإعداد المنصة: أم محسن</small></p>`;
+const CLOSE=`<p style="text-align:center;margin-top:16px"><button class="lis" data-vox>صوت القارئ</button></p><p class="end" lang="ar" dir="rtl">دعواتي الصادقة لأطفالكم<b>أم محسن آل تميم</b><small>مصدر المعلومات: الكتب الدراسية الخاصة بالمدرسة، وجهود المعلمات<br>تنظيم وتصميم وإعداد المنصة: أم محسن آل تميم</small></p>`;
 const prog=ex=>{const n=ex?S.i:S.n,p=x=>x/S.N*100+"%";return `<div class="pl"><span>${ex?`Question ${S.i+1} of ${S.N}`:`${n} of ${S.N} done`}</span><span>${Math.round(n/S.N*100)}%</span></div><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${S.N}" aria-valuenow="${n}" aria-label="Progress"><i style="--from:${p(S.a||ex?Math.max(0,n-1):n)};--to:${p(n)}"></i></div>`};
 const wallet=()=>{const z=PZ.find(z=>z.at>save.pts),b=z?[...PZ].reverse().find(y=>y.at<=save.pts)?.at||0:0;return `<div class="wallet">${pal("")}<div><div class="big">${save.pts} points</div>${z?`<p>${z.at-save.pts} more to win: ${z.n}</p><div class="nb"><i style="--to:${(save.pts-b)/(z.at-b)*100}%"></i></div>`:"<p>You won every prize!</p>"}</div></div>`};
 const shelf=()=>`<div class="shelf"><h2>My prizes</h2><p>Tap a prize to dress up your friend.</p>${pal("")}<div class="pz">${PZ.map((z,i)=>{const o=z.at<=save.pts;return `<button ${o?"":"disabled"} aria-pressed="${save.wear.includes(i)}" data-wr="${i}">${pzi(i)}${z.n}<small>${o?save.wear.includes(i)?"Wearing":"Tap to wear":z.at+" points"}</small></button>`}).join("")}</div></div>`;
@@ -378,7 +378,7 @@ x.fillStyle="#e9b93a";rr(M-330,528,660,7,3);x.fill();
 tx("تقديرًا لإتمام جميع محطات مادة",M,604,44,K,600);tx(CI.s,M,698,82,K);tx("الصف الثالث، الفصل الدراسي الأول",M,756,38,"#5a657a",600);
 const S3=[[an(LV_.reduce((t,_,i)=>t+(save.st[i]||0),0))+" من "+an(LV_.length*3),"النجوم"],[an(save.pts),"النقاط"],[an((save.sec/60|0)+":"+String(save.sec%60).padStart(2,"0")),"وقت التعلّم"]];
 S3.forEach((a,i)=>{const X=M+250-i*250;rr(X-113,790,226,116,24);x.fillStyle="#fff1c2";x.fill();tx(a[0],X,848,46,K,800,"center","rtl",200);tx(a[1],X,890,30,"#5a657a",600)});
-tx("دعواتي الصادقة لكم بالتوفيق",M,972,34,"#5a657a",600);tx("أم محسن",M,1030,52,"#b3134f");
+tx("دعواتي الصادقة لكم بالتوفيق",M,972,34,"#5a657a",600);tx("أم محسن آل تميم",M,1030,52,"#b3134f");
 if(!save.cd){save.cd=new Date().toLocaleDateString("ar-SA-u-ca-gregory",{day:"numeric",month:"long",year:"numeric"});keep()}
 tx(save.cd,W-130,1022,32,K,600,"right");
 const im=(svg,X,Y,w,h)=>new Promise(r=>{const g=new Image();g.onload=()=>{x.drawImage(g,X,Y,w,h);r()};g.onerror=r;const t=document.createElement("div");t.innerHTML=svg;const v=t.firstElementChild;v.setAttribute("width",w*2);v.setAttribute("height",h*2);g.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v))});
